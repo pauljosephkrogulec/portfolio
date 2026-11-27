@@ -5,7 +5,8 @@ export const profile = {
   lastName: "Krogulec",
   role: "Développeur Back-End — Symfony & API Platform",
   tagline:
-    "Développeur back-end passionné par l'architecture propre, la performance et les bonnes pratiques.",
+    "Développeur Back-End passionné par l'architecture propre, la performance et les bonnes pratiques. 3 ans d'expérience en Symfony en production, contributeur officiel API Platform. Spécialiste des systèmes asynchrones (Messenger) et des APIs performantes, motivé par les défis techniques ambitieux et les opportunités entrepreneuriales.",
+  languages: ["Français", "Anglais"],
   email: "krogulec.work@gmail.com",
   location: "Lambersart, 59130 — France",
   githubUrl: "https://github.com/pauljosephkrogulec",
@@ -30,18 +31,18 @@ export const experiences = [
     tasks: [
       "Intégration de tâches asynchrones via Symfony Messenger sur toutes les plateformes",
       "Sécurisation du projet : gestion d'accès, RGPD, vérification des fichiers entrants",
-      "Optimisation des requêtes SQL",
+      "Optimisation des requêtes SQL et amélioration des performances",
     ],
   },
   {
     company: "LES-TILLEULS.COOP",
     position: "Développeur Back-End",
-    period: "2021 — 2024",
+    period: "2021 — 2023",
     tasks: [
-      "ASN Téléservices : application pour entreprises avec matériel nucléaire, déclarations d'accidents",
-      "Résolution de bugs sur code legacy, création d'API et webservices",
-      "eTools : outil d'administration pour boulangeries industrielles",
-      "TMA sur CMS multisites réseau d'autopartage (Symfony + Sonata Page)",
+      "ASN Téléservices : application critique pour entreprises nucléaires (données sensibles)",
+      "Création et maintenance d'APIs REST et webservices en Symfony",
+      "Résolution de bugs complexes, refactoring legacy, outil d'administration eTools",
+      "TMA multisites : maintenance du CMS d'un réseau d'autopartage",
     ],
   },
 ];
@@ -51,15 +52,28 @@ export const education = [
   { institution: "Lycée André Malraux", degree: "BTS SIO option SLAM", period: "2017 — 2019" },
 ];
 
-export const projects = [
+export const projects: {
+  title: string;
+  status: string | null;
+  description: string;
+  tech: string[];
+  links: { label: string; href: string }[];
+}[] = [
+  {
+    title: "Contributeur officiel API Platform",
+    status: "Open source",
+    description:
+      "Framework de référence pour les APIs REST/GraphQL en PHP. Expertise reconnue par la communauté open source.",
+    tech: ["PHP", "Symfony", "API Platform"],
+    links: [{ label: "profil contributeur ↗", href: profile.contributorUrl }],
+  },
   {
     title: "MangaDex",
     status: "En développement",
     description:
-      "Plateforme de lecture de manga full-stack. Frontend PWA avec Next.js 15 et React 19, backend API avec Symfony 7.2 et API Platform. Mises à jour en temps réel, interface d'administration automatique, support REST, GraphQL et Hydra.",
-    tech: ["PHP 8.4", "Symfony 7.2", "API Platform", "Next.js 15", "React 19", "TypeScript", "PostgreSQL", "Docker", "Kubernetes"],
-    githubUrl: "https://github.com/pauljosephkrogulec/mangadex",
-    liveUrl: null as string | null,
+      "Plateforme de lecture de manga full-stack : mises à jour en temps réel, interface d'administration automatique, support REST / GraphQL / Hydra.",
+    tech: ["PHP 8.4", "Symfony 7.2", "API Platform", "Next.js 15", "React 19 (PWA)", "Tailwind CSS", "PostgreSQL", "Docker", "Kubernetes"],
+    links: [{ label: "code source ↗", href: "https://github.com/pauljosephkrogulec/mangadex" }],
   },
 ];
 

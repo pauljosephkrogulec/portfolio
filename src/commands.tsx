@@ -107,6 +107,9 @@ export const commands: Record<string, Command> = {
           Je conçois des API et des back-ends robustes avec Symfony et API Platform, dont je suis{" "}
           <Link href={profile.contributorUrl}>contributeur</Link>. Basé à {profile.location}.
         </p>
+        <p>
+          <span className="muted">Langues :</span> {profile.languages.join(", ")}
+        </p>
         <p className="muted">
           Voir aussi : <Cmd name="skills" /> · <Cmd name="experience" /> · <Cmd name="projects" /> ·{" "}
           <Cmd name="contact" />
@@ -175,13 +178,12 @@ export const commands: Record<string, Command> = {
           <p>{p.description}</p>
           <p className="muted">{p.tech.join(" · ")}</p>
           <p>
-            <Link href={p.githubUrl}>code source ↗</Link>
-            {p.liveUrl && (
-              <>
-                {" · "}
-                <Link href={p.liveUrl}>démo ↗</Link>
-              </>
-            )}
+            {p.links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " · "}
+                <Link href={l.href}>{l.label}</Link>
+              </span>
+            ))}
           </p>
         </div>
       )),
